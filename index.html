@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cian Fitzgerald QFA — Financial Advisor Application | Davy</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --davy-green: #1B5E20;
+    --davy-mid: #2E7D32;
+    --davy-light: #43A047;
+    --davy-dark: #0A1A0C;
+    --accent: #F59E0B;
+    --accent-soft: #FFFBEB;
+    --text: #0A1628;
+    --muted: #5A6B7E;
+    --light: #8A9BAE;
+    --surface: #F4FAF4;
+    --white: #ffffff;
+    --border: #D8EDD8;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(10,26,12,0.93); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.06); padding: 0 80px; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+  .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo { width: 28px; height: 28px; background: var(--davy-mid); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: white; font-weight: 700; font-family: 'Fraunces', serif; }
+  .nav-title { font-size: 13px; color: rgba(255,255,255,0.5); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-size: 13px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: white; }
+
+  .hero { background: var(--davy-dark); padding-top: 60px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -200px; right: -100px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(27,94,32,0.2) 0%, transparent 65%); pointer-events: none; }
+  .hero::after { content: ''; position: absolute; bottom: -80px; left: -80px; width: 350px; height: 350px; border-radius: 50%; background: radial-gradient(circle, rgba(245,158,11,0.06) 0%, transparent 65%); pointer-events: none; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+  .hero-left { padding: 80px 60px 80px 80px; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 2; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(27,94,32,0.2); border: 1px solid rgba(67,160,71,0.3); color: #81C784; font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 14px; border-radius: 100px; margin-bottom: 32px; width: fit-content; animation: fadeUp 0.6s ease both; }
+  .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #81C784; }
+  .hero-name { font-family: 'Fraunces', serif; font-size: clamp(42px, 5vw, 64px); font-weight: 700; color: white; line-height: 1.05; margin-bottom: 16px; animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-name span { color: #81C784; }
+  .hero-role { font-size: 17px; color: rgba(255,255,255,0.45); font-weight: 300; margin-bottom: 44px; animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-pitch { font-family: 'Fraunces', serif; font-size: clamp(17px, 2vw, 22px); font-weight: 300; font-style: italic; color: rgba(255,255,255,0.8); line-height: 1.55; border-left: 3px solid var(--accent); padding-left: 24px; margin-bottom: 48px; animation: fadeUp 0.6s 0.3s ease both; max-width: 480px; }
+  .hero-cta { display: flex; gap: 12px; animation: fadeUp 0.6s 0.4s ease both; }
+  .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--davy-mid); color: white; text-decoration: none; padding: 14px 28px; border-radius: 8px; font-size: 14px; font-weight: 500; transition: all 0.2s; }
+  .btn-primary:hover { background: var(--davy-light); transform: translateY(-1px); }
+  .btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.13); color: rgba(255,255,255,0.72); text-decoration: none; padding: 14px 28px; border-radius: 8px; font-size: 14px; transition: all 0.2s; }
+  .btn-secondary:hover { background: rgba(255,255,255,0.13); }
+
+  .hero-right { background: #122A14; display: flex; flex-direction: column; justify-content: center; padding: 80px 60px; position: relative; overflow: hidden; animation: fadeIn 0.8s 0.5s ease both; }
+  .hero-right::before { content: ''; position: absolute; top: -60px; right: -60px; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle, rgba(27,94,32,0.3) 0%, transparent 70%); }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; position: relative; z-index: 2; }
+  .stat-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); padding: 26px 22px; border-radius: 12px; transition: all 0.3s; }
+  .stat-card:hover { background: rgba(27,94,32,0.2); transform: translateY(-2px); }
+  .stat-number { font-family: 'Fraunces', serif; font-size: 34px; font-weight: 700; color: white; line-height: 1; margin-bottom: 6px; }
+  .stat-number span { color: #81C784; }
+  .stat-label { font-size: 11px; color: rgba(255,255,255,0.35); line-height: 1.4; }
+
+  .davy-bar { background: linear-gradient(135deg, #1B5E20 0%, #0A3D0C 100%); padding: 28px 80px; display: flex; align-items: center; gap: 20px; }
+  .davy-icon { font-size: 26px; flex-shrink: 0; }
+  .davy-text { color: white; font-size: 15px; line-height: 1.55; }
+  .davy-text strong { font-weight: 600; }
+
+  section { padding: 100px 80px; }
+  .section-label { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--davy-mid); margin-bottom: 12px; }
+  .section-title { font-family: 'Fraunces', serif; font-size: clamp(30px, 3.8vw, 46px); font-weight: 600; color: var(--text); line-height: 1.15; margin-bottom: 20px; }
+  .section-intro { font-size: 17px; color: var(--muted); max-width: 640px; line-height: 1.7; margin-bottom: 60px; }
+
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .why-card { background: var(--surface); border-radius: 16px; padding: 32px; border: 1px solid transparent; transition: all 0.3s; }
+  .why-card:hover { border-color: var(--davy-mid); background: white; transform: translateY(-4px); box-shadow: 0 20px 60px rgba(27,94,32,0.1); }
+  .why-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(27,94,32,0.1); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-size: 20px; }
+  .why-title { font-family: 'Fraunces', serif; font-size: 19px; font-weight: 600; color: var(--text); margin-bottom: 12px; }
+  .why-body { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  .match-section { background: var(--davy-dark); }
+  .match-section .section-title { color: white; }
+  .match-section .section-label { color: #81C784; }
+  .match-section .section-intro { color: rgba(255,255,255,0.45); }
+  .match-table { width: 100%; border-collapse: collapse; }
+  .match-table thead tr { border-bottom: 1px solid rgba(255,255,255,0.09); }
+  .match-table th { text-align: left; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.28); padding: 0 0 16px; }
+  .match-table th:last-child { padding-left: 40px; }
+  .match-table td { padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.05); vertical-align: top; }
+  .match-table td:last-child { padding-left: 40px; }
+  .req-text { font-size: 14px; color: rgba(255,255,255,0.52); line-height: 1.6; max-width: 360px; }
+  .proof-row { display: flex; align-items: flex-start; gap: 10px; }
+  .check { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: rgba(27,94,32,0.25); color: #81C784; font-size: 11px; flex-shrink: 0; margin-top: 2px; }
+  .proof-text { font-size: 14px; color: rgba(255,255,255,0.82); line-height: 1.6; }
+  .proof-text strong { color: white; font-weight: 500; }
+
+  .career-section { background: var(--surface); }
+  .job { margin-bottom: 48px; padding-bottom: 48px; border-bottom: 1px solid var(--border); }
+  .job:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .job-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 6px; gap: 20px; }
+  .job-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600; color: var(--text); }
+  .job-dates { font-size: 12px; color: var(--davy-mid); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; padding-top: 4px; }
+  .job-company { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+  .job-bullets { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .job-bullets li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; color: var(--muted); line-height: 1.65; }
+  .job-bullets li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--davy-mid); flex-shrink: 0; margin-top: 8px; }
+  .job-bullets li strong { color: var(--text); font-weight: 500; }
+  .promo-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(27,94,32,0.08); border: 1px solid rgba(27,94,32,0.2); color: var(--davy-mid); font-size: 12px; font-weight: 500; padding: 4px 12px; border-radius: 100px; margin-top: 16px; }
+
+  .edu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .edu-card { background: white; border-radius: 14px; padding: 28px; border: 1px solid var(--border); transition: all 0.3s; }
+  .edu-card:hover { border-color: var(--davy-mid); box-shadow: 0 10px 40px rgba(27,94,32,0.08); transform: translateY(-2px); }
+  .edu-icon { font-size: 24px; margin-bottom: 14px; }
+  .edu-title { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .edu-org { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .edu-year { font-size: 11px; color: var(--davy-mid); font-weight: 500; letter-spacing: 0.06em; }
+
+  .letter-section { background: var(--accent-soft); }
+  .letter-card { background: white; border-radius: 20px; padding: 60px; max-width: 800px; margin: 0 auto; border: 1px solid rgba(245,158,11,0.15); box-shadow: 0 30px 80px rgba(245,158,11,0.06); }
+  .letter-salutation { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+  .letter-body p { font-size: 16px; color: var(--text); line-height: 1.85; margin-bottom: 22px; }
+  .letter-body p strong { color: var(--davy-mid); font-weight: 500; }
+  .letter-sign { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--border); }
+  .letter-sign-name { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .letter-sign-title { font-size: 13px; color: var(--muted); }
+
+  .footer-cta { background: var(--davy-dark); padding: 100px 80px; text-align: center; }
+  .footer-cta .section-title { color: white; margin-bottom: 16px; }
+  .footer-cta .section-intro { color: rgba(255,255,255,0.4); margin: 0 auto 40px; text-align: center; }
+  .contact-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .contact-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.11); color: rgba(255,255,255,0.7); padding: 12px 24px; border-radius: 100px; font-size: 14px; text-decoration: none; transition: all 0.2s; }
+  .contact-pill:hover { background: rgba(27,94,32,0.25); border-color: rgba(67,160,71,0.4); color: white; }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: all 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  #pw-gate { position: fixed; inset: 0; z-index: 9999; background: var(--davy-dark); display: flex; align-items: center; justify-content: center; }
+  #pw-gate.hidden { display: none; }
+  .pw-box { background: #122A14; border: 1px solid rgba(67,160,71,0.2); border-radius: 20px; padding: 52px 48px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 40px 100px rgba(0,0,0,0.6); }
+  .pw-logo { width: 48px; height: 48px; background: var(--davy-mid); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700; color: white; margin: 0 auto 24px; }
+  .pw-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600; color: white; margin-bottom: 8px; }
+  .pw-sub { font-size: 13px; color: rgba(255,255,255,0.35); margin-bottom: 32px; line-height: 1.5; }
+  .pw-input { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 14px 18px; font-size: 15px; color: white; text-align: center; letter-spacing: 0.1em; outline: none; font-family: 'DM Sans', sans-serif; margin-bottom: 12px; transition: border-color 0.2s; }
+  .pw-input::placeholder { color: rgba(255,255,255,0.18); letter-spacing: 0; }
+  .pw-input:focus { border-color: var(--davy-light); }
+  .pw-btn { width: 100%; background: var(--davy-mid); color: white; border: none; border-radius: 10px; padding: 14px; font-size: 14px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; transition: background 0.2s, transform 0.1s; }
+  .pw-btn:hover { background: var(--davy-light); }
+  .pw-btn:active { transform: scale(0.98); }
+  .pw-error { font-size: 12px; color: #F87171; margin-top: 10px; min-height: 18px; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)} 40%{transform:translateX(8px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(5px)} }
+  .pw-shake { animation: shake 0.4s ease; }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; } .hero-right { display: none; }
+    .hero-left { padding: 100px 32px 80px; } section { padding: 70px 32px; }
+    .davy-bar { padding: 24px 32px; flex-direction: column; }
+    .why-grid, .edu-grid { grid-template-columns: 1fr; }
+    nav { padding: 0 24px; } .nav-links { display: none; }
+    .footer-cta { padding: 70px 32px; } .letter-card { padding: 36px 24px; }
+    .job-header { flex-direction: column; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo">CF</div>
+    <span class="nav-title">Cian Fitzgerald QFA — Davy Application</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#why">Why Davy</a></li>
+    <li><a href="#match">The Case</a></li>
+    <li><a href="#career">Experience</a></li>
+    <li><a href="#letter">Letter</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-tag">Application — Financial Advisor · Wealth Management</div>
+      <h1 class="hero-name">Cian<br><span>Fitzgerald</span><br>QFA</h1>
+      <p class="hero-role">Qualified Financial Advisor &nbsp;·&nbsp; Dublin, Ireland</p>
+      <p class="hero-pitch">"Two years executing high-value investment transactions at institutional level. Now ready to bring that expertise directly to Davy's clients."</p>
+      <div class="hero-cta">
+        <a href="mailto:cianfitzgerald7@gmail.com" class="btn-primary">↗ Get in touch</a>
+        <a href="#match" class="btn-secondary">See the case</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-number"><span>2</span>+ yrs</div>
+          <div class="stat-label">Executing high-value transactions in live investment operations</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number"><span>QFA</span></div>
+          <div class="stat-label">Qualified Financial Advisor — LIA certified January 2025</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2.<span>1</span></div>
+          <div class="stat-label">Honours Commerce degree, University College Dublin</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">↑ <span>2024</span></div>
+          <div class="stat-label">Promoted from Graduate Programme — high performance recognition</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAVY BAR -->
+<div class="davy-bar">
+  <div class="davy-icon">🏦</div>
+  <div class="davy-text">
+    <strong>Ireland's leading wealth manager. Part of Bank of Ireland Group since 2022.</strong> With a new CEO in Gavin Kelly and a renewed focus on growing the wealth advisory function, Davy is at an exciting inflection point. Cian brings the institutional investment operations depth and the QFA qualification to contribute from day one.
+  </div>
+</div>
+
+<!-- WHY DAVY -->
+<section id="why">
+  <div class="section-label reveal">Why Davy</div>
+  <h2 class="section-title reveal">Ireland's leading wealth manager<br>is the right next step.</h2>
+  <p class="section-intro reveal">Three specific reasons Davy is exactly where Cian wants to build his advisory career.</p>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-icon">📈</div>
+      <h3 class="why-title">The institutional foundation is already there</h3>
+      <p class="why-body">Two years executing Bloomberg trades, managing custodian relationships, and processing high-value portfolio bond transactions at Utmost Pan Europe has given Cian a depth of investment operations knowledge that most graduate financial advisors simply don't have. At Davy, that foundation translates directly into credibility with clients and colleagues from day one.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🎓</div>
+      <h3 class="why-title">Fully qualified and immediately deployable</h3>
+      <p class="why-body">The QFA qualification achieved in January 2025 means Cian can advise clients on regulated financial products immediately — no waiting period, no supervision requirement, no cost to Davy of getting him to the starting line. He's already there. Add a 2.1 Commerce degree from UCD and two years of real-world investment operations, and the profile is unusually complete for someone at this stage.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🤝</div>
+      <h3 class="why-title">Genuine passion for wealth management</h3>
+      <p class="why-body">Cian actively manages a personal investment portfolio across stocks, ETFs, and crypto. He follows financial media, podcasts, and market analysis in his own time. He coaches youth rugby and has a track record of community commitment going back to his school years. The combination of intellectual curiosity about markets and genuine people skills is what makes a great financial advisor — not just a technically competent one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- THE CASE -->
+<section id="match" class="match-section">
+  <div class="section-label">Skills vs requirements</div>
+  <h2 class="section-title">The case, point by point.</h2>
+  <p class="section-intro">What Davy looks for in a financial advisor — and exactly how Cian maps to each requirement.</p>
+  <table class="match-table">
+    <thead>
+      <tr>
+        <th style="width:44%">What Davy needs</th>
+        <th style="width:56%">What Cian brings</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><p class="req-text">QFA qualified — able to advise clients on regulated financial products from day one</p></td>
+        <td><div class="proof-row"><span class="check">✓</span><p class="proof-text"><strong>QFA certified January 2025</strong> via the LIA. Fully regulated to advise on life assurance, pensions, savings, investments, and mortgages in Ireland. No onboarding delay.</p></div></td>
+      </tr>
+      <tr>
+        <td><p class="req-text">Strong understanding of financial markets, instruments, and investment products</p></td>
+        <td><div class="proof-row"><span class="check">✓</span><p class="proof-text"><strong>2+ years executing trades across multiple financial instruments</strong> at Utmost Pan Europe — portfolio bonds, Bloomberg execution, custodian management, and fund administration. Reinforced by an actively managed personal investment portfolio across equities, ETFs, and crypto.</p></div></td>
+      </tr>
+      <tr>
+        <td><p class="req-text">Client-facing communication and relationship management skills</p></td>
+        <td><div class="proof-row"><span class="check">✓</span><p class="proof-text">Serves as the <strong>internal point of contact for dealing-related issues</strong> at Utmost — handling client queries, resolving escalations, and liaising between business partners, custodians, and fund administrators. Comfortable managing complex stakeholder relationships under pressure.</p></div></td>
+      </tr>
+      <tr>
+        <td><p class="req-text">Analytical capability and comfort working with data and financial systems</p></td>
+        <td><div class="proof-row"><span class="check">✓</span><p class="proof-text"><strong>Bloomberg certified</strong> and proficient in Microsoft Excel, Word, and PowerPoint. Experienced with internal and external banking software platforms. Strong analytical skills developed across live investment operations environments.</p></div></td>
+      </tr>
+      <tr>
+        <td><p class="req-text">Strong academic background in a relevant discipline</p></td>
+        <td><div class="proof-row"><span class="check">✓</span><p class="proof-text"><strong>2.1 Honours Bachelor of Commerce, University College Dublin</strong> (2019–2022). UCD is Ireland's premier business school — a consistent indicator of the academic calibre Davy typically recruits from.</p></div></td>
+      </tr>
+      <tr>
+        <td><p class="req-text">Character, values, and community commitment consistent with Davy's culture</p></td>
+        <td><div class="proof-row"><span class="check">✓</span><p class="proof-text">Senior Cup rugby (Belvedere), youth rugby coach (Ratoath RFC), annual participation in the <strong>Peter McVerry Trust and Focus Ireland sleepout</strong> — both as a student and as an alumni. The kind of character indicators that matter in a client-facing advisory firm.</p></div></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- CAREER -->
+<section id="career" class="career-section">
+  <div class="section-label reveal">Experience</div>
+  <h2 class="section-title reveal">Two years in live investment operations.</h2>
+  <p class="section-intro reveal">Not theoretical knowledge — real execution in a demanding institutional environment.</p>
+
+  <div class="job reveal">
+    <div class="job-header">
+      <div class="job-title">Administrator — PB & EMC Dealing</div>
+      <div class="job-dates">Jan 2023 – Present</div>
+    </div>
+    <div class="job-company">Utmost Pan Europe DAC &nbsp;·&nbsp; Dublin, Ireland &nbsp;·&nbsp; Investment Operations</div>
+    <ul class="job-bullets">
+      <li><div><strong>Transaction Execution:</strong> Executes and processes high-value transactions across multiple books of business and financial instruments on a daily basis.</div></li>
+      <li><div><strong>Bloomberg Execution:</strong> Performs Bloomberg execution to support investment operations — a platform used by professional investors globally.</div></li>
+      <li><div><strong>Client Cash Management:</strong> Oversees client cash management and custodian relationships, ensuring accuracy and compliance across all positions.</div></li>
+      <li><div><strong>Banking Software:</strong> Utilises internal and external banking software to ensure seamless financial operations across multiple systems.</div></li>
+      <li><div><strong>Client Query Resolution:</strong> Handles client queries, resolving issues efficiently and escalating where necessary — serving as the internal point of contact for dealing-related matters.</div></li>
+      <li><div><strong>Cross-Functional Collaboration:</strong> Collaborates with business partners, custodians, and fund administrators for trade execution and settlement.</div></li>
+      <li><div><strong>Sales Support:</strong> Supports sales teams by providing back-office expertise on open financial products — bridging operations and advisory functions.</div></li>
+      <li><div><strong>Technology Engagement:</strong> Assists in technological advancements through engagement with project teams — demonstrating adaptability and forward thinking.</div></li>
+    </ul>
+    <div class="promo-badge">⭐ Promoted from Graduate Programme — July 2024 &nbsp;·&nbsp; High performance recognition</div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section style="background: var(--white);">
+  <div class="section-label reveal">Education & Qualifications</div>
+  <h2 class="section-title reveal">The credentials that matter.</h2>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-icon">🎓</div>
+      <div class="edu-title">Qualified Financial Advisor (QFA)</div>
+      <div class="edu-org">Life Insurance Association (LIA), Ireland</div>
+      <div class="edu-year">January 2025 — Fully Certified</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-icon">🏛️</div>
+      <div class="edu-title">Bachelor of Commerce — 2.1 Honours</div>
+      <div class="edu-org">University College Dublin</div>
+      <div class="edu-year">September 2019 – September 2022</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-icon">📊</div>
+      <div class="edu-title">Bloomberg Terminal</div>
+      <div class="edu-org">Professional daily use — trade execution & investment operations</div>
+      <div class="edu-year">2023 – Present</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-icon">🏫</div>
+      <div class="edu-title">Leaving Certificate — 509 Points</div>
+      <div class="edu-org">Belvedere College, Dublin</div>
+      <div class="edu-year">September 2013 – July 2019</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-icon">🏉</div>
+      <div class="edu-title">Senior Cup Rugby & Youth Coaching</div>
+      <div class="edu-org">Belvedere College · Ratoath RFC</div>
+      <div class="edu-year">Ongoing — Leadership & Community</div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-icon">🤲</div>
+      <div class="edu-title">Peter McVerry Trust Sleepout</div>
+      <div class="edu-org">Focus Ireland — Annual Alumni Participation</div>
+      <div class="edu-year">Ongoing — Community Commitment</div>
+    </div>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section id="letter" class="letter-section">
+  <div class="section-label reveal" style="text-align:center">A direct note</div>
+  <h2 class="section-title reveal" style="text-align:center; margin-bottom:48px;">To Gavin Kelly, CEO of Davy</h2>
+  <div class="letter-card reveal">
+    <p class="letter-salutation">Dear Gavin,</p>
+    <div class="letter-body">
+      <p>I am writing to express my strong interest in joining Davy as a Financial Advisor. I'll be direct about why I believe this is the right fit — and why now is the right time.</p>
+      <p>I'm a Qualified Financial Advisor with a 2.1 Commerce degree from UCD and over two years of experience in live investment operations at Utmost Pan Europe. In that role I execute high-value transactions daily, manage custodian relationships, perform Bloomberg execution, and serve as the internal point of contact for dealing-related issues across the business. I was promoted from the Graduate Programme in July 2024 in recognition of high performance. <strong>I understand how financial products work at a level most advisors never see until years into their careers.</strong></p>
+      <p>Davy is where I want to build my advisory career because it is simply the best wealth management business in Ireland. The combination of Ireland's leading wealth management franchise, Bank of Ireland Group's scale and resources, and a renewed focus on growth under your leadership represents an exceptional environment for an ambitious financial advisor to develop. <strong>I want to work with Davy's clients and build relationships that, in the Davy tradition, last across generations.</strong></p>
+      <p>Beyond the technical credentials, I'd also point to character. I coach youth rugby at Ratoath RFC. I participate each year in the Peter McVerry Trust and Focus Ireland alumni sleepout. I actively manage my own investment portfolio and follow financial markets with genuine enthusiasm, not obligation. <strong>I believe the best financial advisors are people who genuinely care — about their clients, about their community, and about doing right by both.</strong></p>
+      <p>I would welcome the opportunity to meet and discuss how I can contribute to Davy's wealth management team. I'm available at your convenience.</p>
+    </div>
+    <div class="letter-sign">
+      <div class="letter-sign-name">Cian Fitzgerald</div>
+      <div class="letter-sign-title">QFA &nbsp;·&nbsp; Dublin, Ireland &nbsp;·&nbsp; cianfitzgerald7@gmail.com &nbsp;·&nbsp; 087 937 3669</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="footer-cta">
+  <p class="section-label" style="display:flex; justify-content:center; margin-bottom:16px; color:#81C784">Get in touch</p>
+  <h2 class="section-title">Available for interview at short notice.</h2>
+  <p class="section-intro">Based in Dublin. QFA qualified. Ready to contribute from day one.</p>
+  <div class="contact-row reveal">
+    <a href="mailto:cianfitzgerald7@gmail.com" class="contact-pill">✉ cianfitzgerald7@gmail.com</a>
+    <a href="tel:+353879373669" class="contact-pill">📞 087 937 3669</a>
+    <a href="https://www.linkedin.com/in/cian-fitzgerald-264895256" target="_blank" class="contact-pill">in LinkedIn</a>
+  </div>
+</section>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => { if (el.isIntersecting) el.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+<div id="pw-gate">
+  <div class="pw-box" id="pw-box">
+    <div class="pw-logo">CF</div>
+    <div class="pw-title">Private page</div>
+    <div class="pw-sub">This page is shared privately.<br>Enter the password to continue.</div>
+    <input type="password" id="pw-input" class="pw-input" placeholder="Enter password" autocomplete="off" onkeydown="if(event.key==='Enter') checkPw()"/>
+    <button class="pw-btn" onclick="checkPw()">View page →</button>
+    <div class="pw-error" id="pw-error"></div>
+  </div>
+</div>
+<script>
+(function() {
+  const CORRECT = 'Fitz27';
+  const KEY = 'cf_davy_auth';
+  if (sessionStorage.getItem(KEY) === '1') document.getElementById('pw-gate').classList.add('hidden');
+  window.checkPw = function() {
+    const val = document.getElementById('pw-input').value.trim().replace(/\s+/g,'');
+    if (val.toLowerCase() === CORRECT.toLowerCase()) {
+      sessionStorage.setItem(KEY, '1');
+      const gate = document.getElementById('pw-gate');
+      gate.style.opacity = '0'; gate.style.transition = 'opacity 0.4s ease';
+      setTimeout(() => gate.classList.add('hidden'), 400);
+    } else {
+      document.getElementById('pw-error').textContent = 'Incorrect password. Please try again.';
+      const box = document.getElementById('pw-box');
+      box.classList.remove('pw-shake'); void box.offsetWidth; box.classList.add('pw-shake');
+      document.getElementById('pw-input').value = ''; document.getElementById('pw-input').focus();
+    }
+  };
+})();
+</script>
+</body>
+</html>
